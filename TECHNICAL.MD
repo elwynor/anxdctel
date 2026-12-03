@@ -2,7 +2,7 @@
 
 ## Overview
 
-ELWDCTEL is a background module: its MDF is `UNCONDITIONAL` and `INTERNAL`,
+ANXDCTEL is a background module: its MDF is `UNCONDITIONAL` and `INTERNAL`,
 and it has no menu entry. Its init finds the Teleconference functions and
 opens its files. It then registers a startup hook (`hook_startup`), which the
 board runs after every module's init and before the main loop. That hook adds
@@ -12,11 +12,11 @@ module whenever a user types either word.
 
 | File | What it holds |
 |---|---|
-| `ELWDCTEL.CPP` | Start-up and shut-down, the two commands, the roll, the settings editor, text variables |
+| `ANXDCTEL.CPP` | Start-up and shut-down, the two commands, the roll, the settings editor, text variables |
 | `DC_TLC.CPP/H` | The link to the Teleconference engine (GALTELE.DLL, found by name) |
 | `DC_SET.CPP/H` | The settings record and its descriptions |
 | `DC_UTIL.CPP/H` | Helpers with no BBS dependencies (unit tested) |
-| `ELWDCTEL.MST` | Message template; `TOOLS/MKMSG.PY` builds `.MSG` and `.H` from it |
+| `ANXDCTEL.MST` | Message template; `TOOLS/MKMSG.PY` builds `.MSG` and `.H` from it |
 
 ## The Teleconference API used
 
@@ -52,7 +52,7 @@ All dynamic text uses named text variables with the `DCT_` prefix: `NDICE`,
 
 ## Settings record
 
-`ELWDCTEL.DAT` holds one 512-byte record with key `"SETTINGS"` (key 0, a
+`ANXDCTEL.DAT` holds one 512-byte record with key `"SETTINGS"` (key 0, a
 zero-terminated string). The page size is 1024. The file is created with
 `dfaCreateSpec` on first start. The record struct is packed to one byte. New
 settings take their room from `spare[]`. Settings are read at the point of

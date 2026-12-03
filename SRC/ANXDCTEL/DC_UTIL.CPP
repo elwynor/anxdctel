@@ -16,6 +16,10 @@
 #include <stdlib.h>
 #include <string.h>
 #include "DC_UTIL.H"
+#ifdef __BORLANDC__                  /* Worldgroup 3.2                       */
+#define _stricmp  stricmp
+#define _strnicmp strnicmp
+#endif
 
 /* Read digits at *pp into *val.  Returns 0 if there are none or the number */
 /* is longer than four digits (far past any sane limit; stops overflow).    */
@@ -84,6 +88,23 @@ int count = 1, sd = defsides;
      *sides = sd;
      return(DC_OK);
 }
+
+#ifdef __BORLANDC__                  /* Borland has no rand_s()              */
+#include <windows.h>
+
+static int
+rand_s(unsigned int *u)              /* 0 = *u is from Windows' secure       */
+{                                    /* generator, the one rand_s() uses     */
+typedef unsigned char (WINAPI *PGEN)(void *, unsigned long);
+static PGEN gen = NULL;
+HMODULE h;
+
+     if (gen == NULL && (h = LoadLibraryA("ADVAPI32.DLL")) != NULL) {
+          gen = (PGEN)GetProcAddress(h, "SystemFunction036");
+     }
+     return(gen != NULL && gen(u, sizeof(*u)) ? 0 : 1);
+}
+#endif
 
 int
 dc_rand(int bound)

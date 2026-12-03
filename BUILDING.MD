@@ -32,23 +32,29 @@ SDK folder (with the trailing backslash). `MBBSSDK.props` is not committed.
 
 ## Message file
 
-The module's text is in `SRC/ELWDCTEL/ELWDCTEL.MSG`, and
-`SRC/ELWDCTEL/ELWDCTEL.H` holds the matching message numbers. Both are
-generated from `ELWDCTEL.MST`, which spells control bytes as readable
+The module's text is in `SRC/ANXDCTEL/ANXDCTEL.MSG`, and
+`SRC/ANXDCTEL/ANXDCTEL.H` holds the matching message numbers. Both are
+generated from `ANXDCTEL.MST`, which spells control bytes as readable
 tokens (`<ESC>`, `<TV:NAME>`, `<TV:NAME:C:12>`, `<HEX:DB*3>`). The `.MSG` must
 keep CRLF line endings. Message numbers are assigned in file order,
 starting from 0, and the `LEVEL6` marker takes slot 0. Deploy the DLL and
-`.MSG` together; the BBS compiles `ELWDCTEL.MCV` itself.
+`.MSG` together; the BBS compiles `ANXDCTEL.MCV` itself.
 
 ## Build
 
-Open `ELWDCTEL.sln`, choose **Release** / **Win32**, and build. Or:
+Open `ANXDCTEL.sln`, choose **Release** / **Win32**, and build. Or:
 
 ```
-MSBuild.exe ELWDCTEL.sln -p:Configuration=Release -p:Platform=Win32
+MSBuild.exe ANXDCTEL.sln -p:Configuration=Release -p:Platform=Win32
 ```
 
-The DLL is written to `BUILD/Release/ELWDCTEL.dll`.
+The DLL is written to `BUILD/Release/ANXDCTEL.dll`.
+
+## Worldgroup 3.2
+
+With the Worldgroup 3.2 developer kit and Borland C++ 5.0, run
+`make -f ANXDCTEL.MAK` in `SRC\ANXDCTEL`. The same sources build both platforms;
+the few differences are under `#ifdef __BORLANDC__`.
 
 ## Tests
 
@@ -59,14 +65,14 @@ behaviour is tested on a BBS.
 
 ## Packaging a release
 
-1. Set the new version in `SRC/ELWDCTEL/DC_DEFS.H` (`ELWDCTEL_VER_*`,
-   `ELWDCTEL_VERSION`), `SRC/ELWDCTEL/ELWDCTEL.rc`, the `.MDF` and `.MST`
-   headers, and `ELWDCTEL.RLN`. Update `CHANGELOG.MD`.
+1. Set the new version in `SRC/ANXDCTEL/DC_DEFS.H` (`ANXDCTEL_VER_*`,
+   `ANXDCTEL_VERSION`), `SRC/ANXDCTEL/ANXDCTEL.rc`, the `.MDF` and `.MST`
+   headers, and `ANXDCTEL.RLN`. Update `CHANGELOG.MD`.
 2. Rebuild the Release configuration, and check that the DLL's version
-   matches `ELWDCTEL_VERSION`.
-3. Copy only the deployable files into `DIST/<version>/`: `ELWDCTEL.DLL`,
-   `ELWDCTEL.MDF`, `ELWDCTEL.MSG` and `ELWDCTEL.RLN`. Zip them as
-   `ELWDCTEL-<version>.zip`.
+   matches `ANXDCTEL_VERSION`.
+3. Copy only the deployable files into `DIST/<version>/`: `ANXDCTEL.DLL`,
+   `ANXDCTEL.MDF`, `ANXDCTEL.MSG` and `ANXDCTEL.RLN`. Zip them as
+   `ANXDCTEL-<version>.zip`.
 
 Never rebuild under a version number that has already been released.
 Bump the version instead.
@@ -74,8 +80,8 @@ Bump the version instead.
 ## Release checklist
 
 - The project builds with no errors or warnings, and the unit tests pass.
-- Version numbers are updated (`DC_DEFS.H`, `ELWDCTEL.rc`, `CHANGELOG.MD`,
-  `ELWDCTEL.RLN`).
+- Version numbers are updated (`DC_DEFS.H`, `ANXDCTEL.rc`, `CHANGELOG.MD`,
+  `ANXDCTEL.RLN`).
 - `DIST/<version>/` holds only the deployable files, and the MDF, MSG and
   RLN files have CRLF line endings.
 - The DLL's properties show the right product, version, company and

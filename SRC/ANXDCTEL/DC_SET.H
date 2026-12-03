@@ -4,7 +4,7 @@
  *                                                                           *
  *   Copyright (C) 2026 Elwynor Technologies.                                *
  *                                                                           *
- *   The settings are kept in one record in ELWDCTEL.DAT and are changed     *
+ *   The settings are kept in one record in ANXDCTEL.DAT and are changed     *
  *   online, while the board runs, with "DICE SET" in Teleconference.       *
  *   There are no CNF options: the defaults are in DC_SET.CPP, and they set  *
  *   up a new install and back "DICE SET DEFAULTS".                         *
@@ -22,7 +22,7 @@
 
 #include "DC_DEFS.H"
 
-#define DC_SETFN     "ELWDCTEL.DAT"  /* the settings file                    */
+#define DC_SETFN     "ANXDCTEL.DAT"  /* the settings file                    */
 #define DCS_RECID    "SETTINGS"      /* key of the one settings record       */
 #define DCS_RECLEN   512             /* stored record size; never changes    */
 #define DCS_CHNSIZ   200             /* channel list, with its terminator    */

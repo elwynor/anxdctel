@@ -16,9 +16,9 @@
     <VCProjectVersion>16.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
     <ProjectGuid>{F2E7BFAC-AB43-4503-974D-94A795B3DCEC}</ProjectGuid>
-    <RootNamespace>ELWDCTEL</RootNamespace>
+    <RootNamespace>ANXDCTEL</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
-    <ProjectName>ELWDCTEL</ProjectName>
+    <ProjectName>ANXDCTEL</ProjectName>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
@@ -75,7 +75,7 @@
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalLibraryDirectories>$(MbbsSdkDir)lib\importlibs;$(MbbsSdkDir)lib\v10</AdditionalLibraryDirectories>
       <AdditionalDependencies>wgserver_lib.lib;galgsbl_lib.lib</AdditionalDependencies>
-      <ModuleDefinitionFile>ELWDCTEL_EXP.DEF</ModuleDefinitionFile>
+      <ModuleDefinitionFile>ANXDCTEL_EXP.DEF</ModuleDefinitionFile>
       <!-- Store only the PDB file name in the DLL, not a local build path. -->
       <AdditionalOptions>/PDBALTPATH:%_PDB% %(AdditionalOptions)</AdditionalOptions>
       <OptimizeReferences>false</OptimizeReferences>
@@ -101,7 +101,7 @@
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalLibraryDirectories>$(MbbsSdkDir)lib\importlibs;$(MbbsSdkDir)lib\v10</AdditionalLibraryDirectories>
       <AdditionalDependencies>wgserver_lib.lib;galgsbl_lib.lib</AdditionalDependencies>
-      <ModuleDefinitionFile>ELWDCTEL_EXP.DEF</ModuleDefinitionFile>
+      <ModuleDefinitionFile>ANXDCTEL_EXP.DEF</ModuleDefinitionFile>
       <!-- Store only the PDB file name in the DLL, not a local build path. -->
       <AdditionalOptions>/PDBALTPATH:%_PDB% %(AdditionalOptions)</AdditionalOptions>
     </Link>
@@ -111,22 +111,22 @@
     <ClInclude Include="DC_SET.H" />
     <ClInclude Include="DC_TLC.H" />
     <ClInclude Include="DC_UTIL.H" />
-    <ClInclude Include="ELWDCTEL.H" />
+    <ClInclude Include="ANXDCTEL.H" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="ELWDCTEL.CPP" />
+    <ClCompile Include="ANXDCTEL.CPP" />
     <ClCompile Include="DC_SET.CPP" />
     <ClCompile Include="DC_TLC.CPP" />
     <ClCompile Include="DC_UTIL.CPP" />
   </ItemGroup>
   <ItemGroup>
-    <ResourceCompile Include="ELWDCTEL.rc" />
+    <ResourceCompile Include="ANXDCTEL.rc" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="ELWDCTEL.MST" />
-    <None Include="ELWDCTEL.MSG" />
-    <None Include="ELWDCTEL.MDF" />
-    <None Include="ELWDCTEL_EXP.DEF" />
+    <None Include="ANXDCTEL.MST" />
+    <None Include="ANXDCTEL.MSG" />
+    <None Include="ANXDCTEL.MDF" />
+    <None Include="ANXDCTEL_EXP.DEF" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

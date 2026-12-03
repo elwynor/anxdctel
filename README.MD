@@ -1,4 +1,4 @@
-# Dice for Teleconference for The Major BBS v10
+# Dice for Teleconference for The Major BBS v10 and Worldgroup 3.2
 
 Dice rolling for the stock Major BBS v10 Teleconference. Roll dice in any
 channel and everyone there sees the result. That includes users on other
@@ -7,7 +7,7 @@ boards in a linked channel such as MajorLink.
 Dice for Teleconference is a conversion of **HOTELeconference Dice 2.00**
 (1997) by Randall R. Spangler of annex.com. The original was an add-on for
 annex's HOTELeconference; this version works with the Teleconference that
-ships with The Major BBS v10.
+ships with The Major BBS v10 or Worldgroup 3.2.
 
 ## Features
 
@@ -27,13 +27,14 @@ ships with The Major BBS v10.
 ## Installation
 
 1. Shut down the BBS.
-2. Copy `ELWDCTEL.DLL`, `ELWDCTEL.MDF`, `ELWDCTEL.MSG` and `ELWDCTEL.RLN`
+2. Copy `ANXDCTEL.DLL`, `ANXDCTEL.MDF`, `ANXDCTEL.MSG` and `ANXDCTEL.RLN`
    from the release into the BBS folder.
 3. Add the module in the configuration editor and start the BBS. The module
    adds `DICE` and `ROLL` to Teleconference.
 
 Teleconference (GALTELE) is required. The module is a 32-bit (Win32) DLL,
-like The Major BBS v10 itself, and runs on 64-bit Windows.
+on both platforms, and runs on 64-bit Windows. Use the files from the
+release ZIP for your platform.
 
 ## Configuration
 
@@ -50,8 +51,8 @@ the SYSOP key types `DICE SET` to list the settings, and
 | 5 | Key to use dice | blank (everyone) |
 | 6 | Channels it works in (comma-separated) | blank (all) |
 
-The text is in `ELWDCTEL.MSG` (level 6 in the configuration editor). See
-`ELWDCTEL.RLN` for details.
+The text is in `ANXDCTEL.MSG` (level 6 in the configuration editor). See
+`ANXDCTEL.RLN` for details.
 
 ## Usage
 
@@ -67,7 +68,10 @@ The text is in `ELWDCTEL.MSG` (level 6 in the configuration editor). See
 
 ## Version Information
 
-Current version: **1.0.0**. See [CHANGELOG.MD](CHANGELOG.MD).
+This module was first released as `ELWDCTEL`; it now carries the annex.com
+`ANX` tag as `ANXDCTEL`.
+
+Current version: **1.0.1**. See [CHANGELOG.MD](CHANGELOG.MD).
 
 ## License
 

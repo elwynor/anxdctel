@@ -1,10 +1,10 @@
-                 Dice for Teleconference 1.0.0 for The Major BBS v10
+                 Dice for Teleconference 1.0.1 for The Major BBS v10
 
                Copyright (c) 2026 Elwynor Technologies.
    Originally HOTELeconference Dice by Randall R. Spangler, annex.com.
    Converted for The Major BBS v10 by Mark Laudenbach - github.com/laudenbachm
 
- This file is generated from ELWDCTEL.MST by TOOLS\MKMSG.PY.  Edit the
+ This file is generated from ANXDCTEL.MST by TOOLS\MKMSG.PY.  Edit the
  template, not this file, when changing the module's source.
 
  Settings are not in this file.  Change them online: in Teleconference,

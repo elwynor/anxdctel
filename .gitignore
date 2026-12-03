@@ -82,3 +82,6 @@ desktop.ini
 
 # Release zips are attached to GitHub releases, never committed
 DIST/*.zip
+
+# Worldgroup 3.2 (Borland) build output
+GCBUILD/

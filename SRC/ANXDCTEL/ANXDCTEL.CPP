@@ -1,6 +1,6 @@
 /* Build 26.10.27.3 08:21PM */
 /*****************************************************************************
- *   ELWDCTEL.CPP                  Dice for Teleconference - the module      *
+ *   ANXDCTEL.CPP                  Dice for Teleconference - the module      *
  *                                                                           *
  *   Copyright (C) 2026 Elwynor Technologies.                                *
  *   Originally HOTELeconference Dice (ANXHDICE) by Randall R. Spangler,     *
@@ -30,12 +30,12 @@
 #include "DC_TLC.H"
 #include "DC_SET.H"
 #include "DC_UTIL.H"
-#include "ELWDCTEL.H"                /* message numbers, from ELWDCTEL.MST   */
+#include "ANXDCTEL.H"                /* message numbers, from ANXDCTEL.MST   */
 
 #define DC_HARDMAXN  100             /* the most dice any setting allows     */
 
 extern "C" {
-VOID EXPORT init__elwdctel(VOID);
+VOID EXPORT init__anxdctel(VOID);
 }
 
 static VOID dcstart(VOID);
@@ -48,7 +48,7 @@ static SHORT dcrollcmd(LPCMDPARAM param);
 /* The module block.  Only the logon, hang-up and shut-down routines are   */
 /* used: users never "enter" this module, they use it from Teleconference. */
 static struct module dcmod = {
-     "",                             /* name, filled in from ELWDCTEL.MDF    */
+     "",                             /* name, filled in from ANXDCTEL.MDF    */
      dclon,                          /* logon: ROLL starts off (or on)       */
      NULL,                           /* input (not used)                     */
      NULL,                           /* status input (not used)              */
@@ -65,7 +65,7 @@ static struct module dcmod = {
 static CMDSTRUCT dccmdst;            /* DICE                                 */
 static CMDSTRUCT dcrollst;           /* ROLL                                 */
 
-static HMCVFILE dcmb = NULL;         /* ELWDCTEL.MCV                         */
+static HMCVFILE dcmb = NULL;         /* ANXDCTEL.MCV                         */
 static CHAR *rollon = NULL;          /* per channel: 1 = ROLL is switched on */
 
 /* Values for the text variables.  Each is filled in just before the       */
@@ -89,7 +89,7 @@ static CHAR *tv_setnum(VOID)   { return(tvsetnum); }
 static CHAR *tv_setnam(VOID)   { return(tvsetnam); }
 static CHAR *tv_setval(VOID)   { return(tvsetval); }
 static CHAR *tv_setrng(VOID)   { return(tvsetrng); }
-static CHAR *tv_version(VOID)  { return((CHAR *)ELWDCTEL_VERSION); }
+static CHAR *tv_version(VOID)  { return((CHAR *)ANXDCTEL_VERSION); }
 static CHAR *tv_dice(VOID)     { return((CHAR *)DC_CMDDICE); }
 static CHAR *tv_roll(VOID)     { return((CHAR *)DC_CMDROLL); }
 
@@ -116,11 +116,11 @@ static CHAR buf[8];
  ***************************************************************************/
 
 VOID EXPORT
-init__elwdctel(VOID)
+init__anxdctel(VOID)
 {
-     stzcpy(dcmod.descrp, gmdnam("ELWDCTEL.MDF"), MNMSIZ);
+     stzcpy(dcmod.descrp, gmdnam("ANXDCTEL.MDF"), MNMSIZ);
      register_module(&dcmod);
-     dcmb = opnmsg("ELWDCTEL.MCV");
+     dcmb = opnmsg("ANXDCTEL.MCV");
      rollon = (CHAR *)alczer(nterms);
 
      /* Text variable names are shared by the whole board, so they all     */
@@ -143,7 +143,7 @@ init__elwdctel(VOID)
      dcset_open();
 
      if (!dctlc_bind()) {
-          shocst("DICE NOT STARTED", "v%s: %s", ELWDCTEL_VERSION, dctlc_error());
+          shocst("DICE NOT STARTED", "v%s: %s", ANXDCTEL_VERSION, dctlc_error());
           return;
      }
      /* The commands are added once every module has started (the board's  */
@@ -171,12 +171,12 @@ dcstart(VOID)
      dctlc_init();
      if (!addcmd(&dccmdst, DC_CMDDICE, dcdicecmd)
       || !addcmd(&dcrollst, DC_CMDROLL, dcrollcmd)) {
-          shocst("DICE NOT STARTED", "v%s: %s", ELWDCTEL_VERSION,
+          shocst("DICE NOT STARTED", "v%s: %s", ANXDCTEL_VERSION,
                  "Teleconference refused the DICE or ROLL command");
           return;
      }
      shocst("DICE FOR TELECONFERENCE", "v%s loaded (commands %s, %s)",
-            ELWDCTEL_VERSION, DC_CMDDICE, DC_CMDROLL);
+            ANXDCTEL_VERSION, DC_CMDDICE, DC_CMDROLL);
 }
 
 static GBOOL
@@ -267,8 +267,7 @@ CHAR audit[128];
      }
      if (sameas(args, "DEFAULTS")) {
           dcset_defaults();
-          _snprintf(audit, sizeof(audit) - 1, "%s reset all settings", u->m_pszName);
-          audit[sizeof(audit) - 1] = '\0';
+          sprintf(audit, "%.30s reset all settings", u->m_pszName);
           shocst("DICE SETTINGS RESET", "%s", audit);
           say(u, SETDEF);
           return;
@@ -296,9 +295,8 @@ CHAR audit[128];
      }
      stzcpy(tvsetval, dcset_value((INT)n), sizeof(tvsetval));
      /* Audit Trail details must stay under 128 characters (AUDAPI.H).     */
-     _snprintf(audit, sizeof(audit) - 1, "%s: #%ld = %.60s", u->m_pszName, n,
-               tvsetval);
-     audit[sizeof(audit) - 1] = '\0';
+     sprintf(audit, "%.30s: #%ld = %.60s", u->m_pszName, n,
+             tvsetval);
      shocst("DICE SETTING CHANGED", "%s", audit);
      say(u, SETOK);
 }
@@ -381,7 +379,7 @@ allowed(LPUSRSTRUCT u)
      else if (dccfg.usekey[0] != '\0' && haskey(dccfg.usekey) != 1) {
           say(u, NOACCESS);          /* haskey() is -1 for an unknown key    */
      }
-     else if (u->m_bSquelched) {
+     else if ((u->m_fFlags & USR_SQUELCH)) {
           say(u, SQUELCH);
      }
      else if (!dc_chanok(dccfg.channels, u->m_pszChannel)) {
@@ -484,6 +482,6 @@ dcrollcmd(LPCMDPARAM param)
 }
 
 VOID EXPORT
-end_elwdctel(VOID)                   /* marks the end of the code, for       */
+end_anxdctel(VOID)                   /* marks the end of the code, for       */
 {                                    /* crash reports (GALEXCEP.OUT)         */
 }

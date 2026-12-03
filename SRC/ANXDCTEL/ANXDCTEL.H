@@ -1,4 +1,4 @@
-/*  Message-number definitions derived from "ELWDCTEL.MSG"  */
+/*  Message-number definitions derived from "ANXDCTEL.MSG"  */
 
 #define HELP        1
 #define DICEON      2

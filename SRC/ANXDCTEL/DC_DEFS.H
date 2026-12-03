@@ -6,7 +6,7 @@
  *   Originally HOTELeconference Dice by Randall R. Spangler, annex.com.     *
  *                                                                           *
  *   Version numbers and the includes every source file needs.  Keep         *
- *   ELWDCTEL_VER_* in step with ELWDCTEL.rc, CHANGELOG.MD and ELWDCTEL.RLN. *
+ *   ANXDCTEL_VER_* in step with ANXDCTEL.rc, CHANGELOG.MD and ANXDCTEL.RLN. *
  *                                                                           *
  *   Licensed under the GNU Affero General Public License v3.0.              *
  *****************************************************************************/
@@ -17,10 +17,10 @@
 #include "gcomm.h"
 #include "majorbbs.h"
 
-#define ELWDCTEL_VER_MAJOR  1
-#define ELWDCTEL_VER_MINOR  0
-#define ELWDCTEL_VER_PATCH  0
-#define ELWDCTEL_VERSION    "1.0.0"
+#define ANXDCTEL_VER_MAJOR  1
+#define ANXDCTEL_VER_MINOR  0
+#define ANXDCTEL_VER_PATCH  1
+#define ANXDCTEL_VERSION    "1.0.1"
 
 #define DC_APPNAME   "Dice for Teleconference"
 #define DC_CMDDICE   "DICE"          /* fixed: Teleconference can't drop one */

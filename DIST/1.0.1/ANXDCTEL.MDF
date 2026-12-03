@@ -1,10 +1,12 @@
-; ELWDCTEL.MDF - Dice for Teleconference v1.0.0 for The Major BBS v10
+; ANXDCTEL.MDF - Dice for Teleconference v1.0.1 for The Major BBS v10 and Worldgroup 3.2
 ; Copyright (c) 2026 Elwynor Technologies
 ; Originally HOTELeconference Dice by Randall R. Spangler, annex.com
 
 Module Name: Dice for Teleconference
 
 Developer: Elwynor Technologies
+
+Original Developer: annex.com
 
 UNCONDITIONAL
 INTERNAL
@@ -14,10 +16,10 @@ Replaces:
 
 Install:
 
-Online user manual: ELWDCTEL.RLN
+Online user manual: ANXDCTEL.RLN
 
-DLLs: ELWDCTEL
-MSGs: ELWDCTEL
+DLLs: ANXDCTEL
+MSGs: ANXDCTEL
 
 Btrieve page size: 1024
 Btrieve files:     1

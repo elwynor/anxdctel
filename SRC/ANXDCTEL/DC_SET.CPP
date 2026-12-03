@@ -6,7 +6,7 @@
  *                                                                           *
  *   Loads, seeds and saves the settings record, and describes each setting  *
  *   (its label, allowed values and default) so the "DICE SET" editor in    *
- *   ELWDCTEL.CPP can list and change them.  See DC_SET.H.                   *
+ *   ANXDCTEL.CPP can list and change them.  See DC_SET.H.                   *
  *                                                                           *
  *   Licensed under the GNU Affero General Public License v3.0.              *
  *****************************************************************************/
@@ -20,7 +20,14 @@
 typedef char dcs_fits[(sizeof(struct dcsetdat) + 16 <= DCS_RECLEN) ? 1 : -1];
 
 struct dcsetdat dccfg;               /* the live settings                    */
-static DFAFILE *dcsdat = NULL;       /* ELWDCTEL.DAT                         */
+static DFAFILE *dcsdat = NULL;       /* ANXDCTEL.DAT                         */
+
+#ifdef __BORLANDC__                  /* Worldgroup 3.2                       */
+#include <io.h>
+#define SET_MISSING(f) (access((f), 0) != 0)
+#else
+#define SET_MISSING(f) (GetFileAttributesA(f) == INVALID_FILE_ATTRIBUTES)
+#endif
 
 enum { T_BOOL, T_NUM, T_KEY, T_CHAN };
 
@@ -34,7 +41,7 @@ struct setdef {
      const CHAR *label;              /* what the sysop sees                  */
 };
 
-/* The defaults live here, not in ELWDCTEL.MSG: settings are changed only  */
+/* The defaults live here, not in ANXDCTEL.MSG: settings are changed only  */
 /* online, so there is one place for them.  They seed a new install and   */
 /* back "DICE SET DEFAULTS".                                               */
 #define OFS(f) offsetof(struct dcsetdat, f)
@@ -95,7 +102,7 @@ SHORT *s;
 }
 
 static VOID
-save(VOID)                           /* write dccfg to ELWDCTEL.DAT          */
+save(VOID)                           /* write dccfg to ANXDCTEL.DAT          */
 {
 struct dcsetrec rec;
 GBOOL ok;
@@ -116,7 +123,7 @@ GBOOL ok;
      }
      dfaRstBlk();
      if (!ok) {
-          shocst("DICE SETTINGS NOT SAVED", "%s", "Could not write ELWDCTEL.DAT");
+          shocst("DICE SETTINGS NOT SAVED", "%s", "Could not write ANXDCTEL.DAT");
      }
 }
 
@@ -138,7 +145,7 @@ dcset_open(VOID)
 {
 struct dcsetrec rec;
 
-     if (GetFileAttributesA(DC_SETFN) == INVALID_FILE_ATTRIBUTES) {
+     if (SET_MISSING(DC_SETFN)) {
           struct dfaSegSpec seg;
           struct dfaKeySpec key;
 

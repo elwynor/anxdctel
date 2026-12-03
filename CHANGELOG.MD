@@ -3,6 +3,26 @@
 All notable changes to Dice for Teleconference are recorded here. Versions
 follow [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-03
+
+### Added
+
+- A Worldgroup 3.2 build.
+
+### Fixed
+
+- Users who are not squelched are no longer told that they are. The squelch
+  state is now read from the flag Teleconference actually keeps.
+- The Teleconference's own message file is selected while lines are sent to
+  it. Without this, Worldgroup 3.2 stopped with "message number out of
+  range" as soon as a second user was in the channel.
+
+### Changed
+
+- Renamed from ELWDCTEL to the annex.com "ANX" tag.
+- The settings file is now `ANXDCTEL.DAT`. Copy `ELWDCTEL.DAT` to it to keep your
+  settings.
+
 ## [1.0.0] - 2026-10-27
 
 First release for The Major BBS v10, converted from HOTELeconference Dice
